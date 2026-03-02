@@ -1,0 +1,57 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam dpi 160
+skinparam actorStyle awesome
+skinparam usecaseBackgroundColor #F8FAFF
+skinparam usecaseBorderColor #6B7280
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1.2
+skinparam packageStyle rectangle
+skinparam packageBorderColor #CBD5E1
+
+actor "Guest" as Guest
+actor "User" as User
+
+rectangle "Money Predictor" as System {
+  rectangle "Public" as Public {
+    usecase "Register" as UC_Register
+    usecase "Login" as UC_Login
+  }
+
+  rectangle "Authenticated" as Auth {
+    together {
+      usecase "Submit for Prediction" as UC_Submit
+      usecase "Get Risk Assessment" as UC_Risk
+      usecase "Get Future Spending" as UC_Future
+    }
+    usecase "View Dashboard" as UC_Dashboard
+    usecase "Enter Expenses" as UC_Enter
+    usecase "View Analysis" as UC_Analysis
+    usecase "View 12-Month Trend" as UC_Trend
+    usecase "Logout" as UC_Logout
+  }
+}
+
+' Actor associations (reduced crossings by grouping)
+Guest --> UC_Register
+Guest --> UC_Login
+
+User --> UC_Dashboard
+User --> UC_Enter
+User --> UC_Submit
+User --> UC_Analysis
+User --> UC_Trend
+User --> UC_Logout
+
+' Includes / relationships (dashed dependencies)
+UC_Submit .> UC_Risk : <<include>>
+UC_Submit .> UC_Future : <<include>>
+UC_Analysis .> UC_Trend : <<include>>
+
+note top of System
+Most actions require authentication (login).
+APIs: /api/analysis_data, /api/essential_trend
+end note
+
+@enduml

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expenditure Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    {% include '_navbar.html' %}
+    <div class="max-w-6xl mx-auto px-4 py-6">
+      <h2 class="text-2xl md:text-3xl font-bold text-blue-700 mb-4">
+        Expenditure Analysis and Graphs
+      </h2>
+      <div class="mb-4 flex items-center gap-3">
+        <label for="month" class="text-gray-700">Select Month:</label>
+        <select id="month" class="border border-gray-300 rounded px-3 py-2">
+          <option value="past">Past Month</option>
+          <option value="current">Current Month</option>
+          <option value="future">Future Month</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl shadow p-4">
+          <div class="h-64 md:h-72">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-4">
+          <div class="h-64 md:h-72">
+            <canvas id="essentialChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 bg-white rounded-xl shadow p-4">
+        <h3 class="text-lg font-semibold mb-2">
+          Monthly Essential vs Non-Essential (Last 12 Months)
+        </h3>
+        <div class="h-72">
+          <canvas id="essentialTrendChart"></canvas>
+        </div>
+      </div>
+      <div id="finalSavings" class="mt-4 text-gray-700"></div>
+      <div class="mt-6">
+        <a href="/dashboard" class="text-blue-600 hover:underline"
+          >Back to Dashboard</a
+        >
+      </div>
+    </div>
+    <script>
+      const monthSelect = document.getElementById("month");
+      const categoryChartCtx = document
+        .getElementById("categoryChart")
+        .getContext("2d");
+      const essentialChartCtx = document
+        .getElementById("essentialChart")
+        .getContext("2d");
+      const essentialTrendCtx = document
+        .getElementById("essentialTrendChart")
+        .getContext("2d");
+      let categoryChart, essentialChart;
+      let essentialTrendChart;
+
+      function fetchAndRender(month) {
+        fetch(`/api/analysis_data?month=${month}`)
+          .then((res) => res.json())
+          .then((data) => {
+            // Category-wise chart
+            const labels = Object.keys(data.categories);
+            const values = Object.values(data.categories);
+            if (categoryChart) categoryChart.destroy();
+            categoryChart = new Chart(categoryChartCtx, {
+              type: "bar",
+              data: {
+                labels: labels,
+                datasets: [
+                  {
+                    label: "Spending by Category",
+                    data: values,
+                    backgroundColor: "#007bff",
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } },
+              },
+            });
+            // Essential vs Non-essential chart
+            if (essentialChart) essentialChart.destroy();
+            essentialChart = new Chart(essentialChartCtx, {
+              type: "pie",
+              data: {
+                labels: ["Essential", "Non-Essential"],
+                datasets: [
+                  {
+                    data: [data.essential, data.non_essential],
+                    backgroundColor: ["#28a745", "#ffc107"],
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } },
+              },
+            });
+            // Final savings
+            document.getElementById("finalSavings").innerHTML =
+              `Final Savings: ₹${data.savings} (Income: ₹${data.income})`;
+          });
+      }
+      monthSelect.addEventListener("change", (e) =>
+        fetchAndRender(e.target.value),
+      );
+      // Initial load
+      fetchAndRender(monthSelect.value);
+
+      function fetchAndRenderTrend() {
+        fetch("/api/essential_trend")
+          .then((res) => res.json())
+          .then((data) => {
+            if (essentialTrendChart) essentialTrendChart.destroy();
+            essentialTrendChart = new Chart(essentialTrendCtx, {
+              type: "bar",
+              data: {
+                labels: data.labels,
+                datasets: [
+                  {
+                    label: "Essential",
+                    data: data.essential,
+                    backgroundColor: "#28a745",
+                  },
+                  {
+                    label: "Non-Essential",
+                    data: data.non_essential,
+                    backgroundColor: "#ffc107",
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } },
+                scales: {
+                  x: { stacked: true },
+                  y: { beginAtZero: true, stacked: true },
+                },
+              },
+            });
+          });
+      }
+      fetchAndRenderTrend();
+    </script>
+  </body>
+</html>

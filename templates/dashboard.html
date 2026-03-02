@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Money Overuse Risk Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50"
+  >
+    {% include '_navbar.html' %}
+    <div class="max-w-5xl mx-auto px-4 py-4">
+      <div class="mb-8">
+        <h2
+          class="text-3xl md:text-4xl font-extrabold tracking-tight text-blue-700"
+        >
+          {{ greeting }}, {{ user_name | capitalize }}
+        </h2>
+        <p class="text-gray-600 mt-2">
+          Here’s a quick overview of your current and future risk indicators.
+        </p>
+      </div>
+      {% if current_model_risk %}
+      <div
+        class="bg-white rounded-2xl shadow-xl p-6 md:p-7 mb-6 border border-blue-100"
+      >
+        <div class="flex items-center justify-between">
+          <div class="font-semibold text-gray-900 text-lg">
+            Current Month Risk
+          </div>
+          <span
+            class="px-3 py-1 rounded-full bg-gray-100 text-{{ 'green-700' if current_model_risk=='LOW' else 'yellow-700' if current_model_risk=='MEDIUM' else 'red-700' }} font-bold"
+            >{{ current_model_risk }}</span
+          >
+        </div>
+        {% if current_metrics %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 text-gray-700">
+          <div class="bg-blue-50 rounded-xl p-4">
+            <div class="text-sm text-gray-600">Income</div>
+            <div class="text-xl font-bold text-blue-700">
+              ₹{{ current_metrics.income | round(2) }}
+            </div>
+          </div>
+          <div class="bg-indigo-50 rounded-xl p-4">
+            <div class="text-sm text-gray-600">Total Spending</div>
+            <div class="text-xl font-bold text-indigo-700">
+              ₹{{ current_metrics.total_spending | round(2) }}
+            </div>
+          </div>
+          <div class="bg-emerald-50 rounded-xl p-4">
+            <div class="text-sm text-gray-600">Savings</div>
+            <div class="text-xl font-bold text-emerald-700">
+              ₹{{ current_metrics.savings | round(2) }}
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+          <div class="bg-white rounded-xl border border-gray-200 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="text-sm text-gray-600">Spend Ratio</div>
+              <div class="text-sm font-semibold">
+                {{ (current_metrics.spend_ratio * 100) | round(2) if
+                current_metrics.spend_ratio is not none }}%
+              </div>
+            </div>
+            <div class="h-2 bg-gray-200 rounded-full">
+              <div
+                class="h-2 rounded-full bg-indigo-500"
+                style="width: {{ (current_metrics.spend_ratio * 100) | round(2) if current_metrics.spend_ratio is not none }}%"
+              ></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="text-sm text-gray-600">Savings Ratio</div>
+              <div class="text-sm font-semibold">
+                {{ (current_metrics.savings_ratio * 100) | round(2) }}%
+              </div>
+            </div>
+            <div class="h-2 bg-gray-200 rounded-full">
+              <div
+                class="h-2 rounded-full bg-emerald-500"
+                style="width: {{ (current_metrics.savings_ratio * 100) | round(2) }}%"
+              ></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+          <div class="bg-white rounded-xl border border-gray-200 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="text-sm text-gray-600">Essential</div>
+              <div class="text-sm font-semibold">
+                ₹{{ current_metrics.essential_sum | round(2) }} ({{
+                (current_metrics.essential_pct * 100) | round(2) }}%)
+              </div>
+            </div>
+            <div class="h-2 bg-gray-200 rounded-full">
+              <div
+                class="h-2 rounded-full bg-emerald-500"
+                style="width: {{ (current_metrics.essential_pct * 100) | round(2) }}%"
+              ></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="text-sm text-gray-600">Non-Essential</div>
+              <div class="text-sm font-semibold">
+                ₹{{ current_metrics.non_essential_sum | round(2) }} ({{
+                (current_metrics.non_essential_pct * 100) | round(2) }}%)
+              </div>
+            </div>
+            <div class="h-2 bg-gray-200 rounded-full">
+              <div
+                class="h-2 rounded-full bg-amber-500"
+                style="width: {{ (current_metrics.non_essential_pct * 100) | round(2) }}%"
+              ></div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %} {% if latest_risk %}
+      <div
+        class="bg-white rounded-2xl shadow-xl p-6 md:p-7 mb-6 border border-blue-100"
+      >
+        <div class="flex items-center justify-between">
+          <div class="font-semibold text-gray-900 text-lg">
+            Future Risk Indicator
+          </div>
+          <span
+            class="px-3 py-1 rounded-full bg-gray-100 text-{{ 'green-700' if latest_risk=='LOW' else 'yellow-700' if latest_risk=='MEDIUM' else 'red-700' }} font-bold"
+            >{{ latest_risk }}</span
+          >
+        </div>
+        {% if latest_future_spending is not none %}
+        <div class="text-gray-700 mt-3">
+          Predicted future spending:
+          <span class="font-bold text-indigo-700"
+            >₹{{ latest_future_spending | round(2) }}</span
+          >
+        </div>
+        {% endif %}
+        <div class="mt-5">
+          <div class="text-sm text-gray-600 mb-2">
+            Projected Spending vs Income
+          </div>
+          <div class="h-2 bg-gray-200 rounded-full">
+            <div
+              class="h-2 rounded-full bg-indigo-500"
+              style="width: 70%"
+            ></div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+        <a
+          href="/predict"
+          class="block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition"
+        >
+          <div class="font-semibold text-white">Predict Now</div>
+          <div class="text-blue-100 text-sm mt-1">
+            Enter your month’s details to get model-driven risk.
+          </div>
+        </a>
+        <a
+          href="/analysis"
+          class="block bg-white border border-gray-200 rounded-2xl shadow p-6 hover:shadow-md transition"
+        >
+          <div class="font-semibold text-gray-900">View Analysis</div>
+          <div class="text-gray-600 text-sm mt-1">
+            See category breakdown and trends across months.
+          </div>
+        </a>
+      </div>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %} {% if
+    messages %}
+    <ul class="max-w-5xl mx-auto px-4 mt-4">
+      {% for category, message in messages %}
+      <li class="text-red-600">{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %} {% endwith %}
+  </body>
+</html>

@@ -1,0 +1,7 @@
+PyMySQL
+Flask
+Flask-SQLAlchemy
+Werkzeug
+pandas
+numpy
+scikit-learn

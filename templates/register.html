@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Money Overuse Risk Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="bg-gray-50 min-h-screen flex items-center justify-center">
+    {% include '_navbar.html' %}
+    <div
+      class="max-w-md w-full bg-white p-10 rounded-2xl shadow-2xl border border-gray-200"
+    >
+      <h2
+        class="text-3xl font-extrabold mb-8 text-center text-blue-700 tracking-wide"
+      >
+        Register
+      </h2>
+      <form method="POST" class="space-y-6">
+        <div class="flex flex-col gap-2">
+          <label class="text-gray-700 font-medium">Name</label>
+          <input
+            type="text"
+            name="name"
+            required
+            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white"
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-gray-700 font-medium">Email</label>
+          <input
+            type="email"
+            name="email"
+            required
+            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white"
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-gray-700 font-medium">Password</label>
+          <input
+            type="password"
+            name="password"
+            required
+            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow transition"
+        >
+          Register
+        </button>
+      </form>
+      <p class="mt-6 text-center text-gray-600">
+        Already have an account?
+        <a href="/login" class="text-blue-600 hover:underline font-medium"
+          >Login here</a
+        >.
+      </p>
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <ul class="mt-4">
+        {% for category, message in messages %}
+        <li class="{{ category }} text-red-600">{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %} {% endwith %}
+    </div>
+  </body>
+</html>

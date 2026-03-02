@@ -1,0 +1,64 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' Object instances based on the class diagram
+object user1 as "User #1" {
+  id = 1
+  name = "Alice Kumar"
+  email = "alice@example.com"
+  password_hash = "<hashed>"
+}
+
+object expense101 as "Expense #101" {
+  id = 101
+  user_id = 1
+  month_type = "January"
+  income = 65000.00
+  rent = 18000.00
+  food = 8000.00
+  fuel = 3000.00
+  utilities = 2200.00
+  medical = 1200.00
+  shopping = 2500.00
+  entertainment = 1500.00
+  travel = 2000.00
+  subscriptions = 999.00
+  others = 600.00
+  created_at = "2026-01-05"
+}
+
+object expense102 as "Expense #102" {
+  id = 102
+  user_id = 1
+  month_type = "February"
+  income = 65000.00
+  rent = 18000.00
+  food = 7500.00
+  fuel = 2800.00
+  utilities = 2100.00
+  medical = 800.00
+  shopping = 3000.00
+  entertainment = 1800.00
+  travel = 2500.00
+  subscriptions = 999.00
+  others = 700.00
+  created_at = "2026-02-05"
+}
+
+object prediction201 as "Prediction #201" {
+  id = 201
+  user_id = 1
+  risk_level = "High"
+  future_spending = 42500.00
+  prediction_source = "model"
+  model_prediction = "overspend_risk"
+  rule_prediction = "threshold_exceeded_food+shopping"
+  created_at = "2026-02-10"
+}
+
+' Instance-level links
+user1 -- expense101 : has
+user1 -- expense102 : has
+user1 -- prediction201 : has
+
+@enduml

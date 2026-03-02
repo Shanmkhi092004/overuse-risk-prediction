@@ -1,0 +1,99 @@
+<nav class="bg-white border-b border-gray-200 sticky top-0 z-40">
+  <style>
+    /* Fallback: ensure mobile menu is hidden even without Tailwind */
+    #mobileNav {
+      display: none;
+    }
+    #mobileNav.open {
+      display: block;
+    }
+  </style>
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="flex items-center justify-between h-14">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <span class="text-blue-700 font-extrabold text-lg"
+            >Money Predictor</span
+          >
+        </a>
+      </div>
+      <div class="hidden md:flex items-center gap-4">
+        {% if request.endpoint != 'dashboard' %}
+        <a href="/dashboard" class="text-gray-700 hover:text-blue-700"
+          >Dashboard</a
+        >
+        {% if request.endpoint != 'predict' %}
+        <a href="/predict" class="text-gray-700 hover:text-blue-700">Predict</a>
+        {% endif %} {% if request.endpoint != 'analysis' %}
+        <a href="/analysis" class="text-gray-700 hover:text-blue-700"
+          >Analysis</a
+        >
+        {% endif %} {% endif %} {% if session.get('user_id') %}
+        <a href="/logout" class="text-gray-700 hover:text-blue-700">Logout</a>
+        {% else %}
+        <a href="/login" class="text-gray-700 hover:text-blue-700">Login</a>
+        <a href="/register" class="text-gray-700 hover:text-blue-700"
+          >Register</a
+        >
+        {% endif %}
+      </div>
+      <button
+        id="navToggle"
+        class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-blue-700 focus:outline-none"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
+        <svg
+          class="h-6 w-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          ></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileNav" class="md:hidden hidden border-t border-gray-200">
+    <div class="px-4 py-2 space-y-1">
+      {% if request.endpoint != 'dashboard' %}
+      <a href="/dashboard" class="block text-gray-700 hover:text-blue-700"
+        >Dashboard</a
+      >
+      <a href="/predict" class="block text-gray-700 hover:text-blue-700"
+        >Predict</a
+      >
+      <a href="/analysis" class="block text-gray-700 hover:text-blue-700"
+        >Analysis</a
+      >
+      {% endif %} {% if session.get('user_id') %}
+      <a href="/logout" class="block text-gray-700 hover:text-blue-700"
+        >Logout</a
+      >
+      {% else %}
+      <a href="/login" class="block text-gray-700 hover:text-blue-700">Login</a>
+      <a href="/register" class="block text-gray-700 hover:text-blue-700"
+        >Register</a
+      >
+      {% endif %}
+    </div>
+  </div>
+  <script>
+    (function () {
+      const t = document.getElementById("navToggle");
+      const m = document.getElementById("mobileNav");
+      if (!t || !m) return;
+      t.addEventListener("click", () => {
+        const nowHidden = m.classList.toggle("hidden");
+        m.classList.toggle("open", !nowHidden);
+        t.setAttribute("aria-expanded", (!nowHidden).toString());
+      });
+    })();
+  </script>
+</nav>

@@ -1,0 +1,18 @@
+{
+  "name": "money-predictor",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "render:uc": "kroki --in docs/use-case-diagram.puml --out static/use-case-diagram.svg",
+    "render:classes": "kroki --in docs/class-diagram.puml --out static/class-diagram.svg",
+    "render:all": "npm run render:uc && npm run render:classes"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "kroki-cli": "^0.6.0"
+  }
+}

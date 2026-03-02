@@ -1,0 +1,42 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class User {
+  +id: int
+  +name: string
+  +email: string
+  +password_hash: string
+}
+
+class Expense {
+  +id: int
+  +user_id: int
+  +month_type: string
+  +income: float
+  +rent: float
+  +food: float
+  +fuel: float
+  +utilities: float
+  +medical: float
+  +shopping: float
+  +entertainment: float
+  +travel: float
+  +subscriptions: float
+  +others: float
+  +created_at: datetime
+}
+
+class Prediction {
+  +id: int
+  +user_id: int
+  +risk_level: string
+  +future_spending: float
+  +prediction_source: string
+  +model_prediction: string
+  +rule_prediction: string
+  +created_at: datetime
+}
+
+User "1" --> "*" Expense : has many
+User "1" --> "*" Prediction : has many
+@enduml
